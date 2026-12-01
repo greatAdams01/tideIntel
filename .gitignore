@@ -1,0 +1,11 @@
+node_modules/
+.pio/
+.cache/
+.venv/
+__pycache__/
+data/
+.env
+.env.*
+!.env.example
+.DS_Store
+

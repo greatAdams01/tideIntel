@@ -1,0 +1,7 @@
+{
+  "name": "@tideintel/collector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@tideintel/telemetry": "0.1.0" }
+}

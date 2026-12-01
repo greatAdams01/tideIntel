@@ -1,0 +1,19 @@
+{
+  "name": "tideintel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Niger Delta waterway intelligence — device and application monorepo",
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test packages/telemetry/test/*.test.js apps/collector/test/*.test.js",
+    "test:firmware": "sh scripts/test-firmware.sh",
+    "simulate": "node apps/collector/src/simulate.js",
+    "collect": "node apps/collector/src/index.js",
+    "demo": "node apps/collector/src/simulate.js | node apps/collector/src/index.js",
+    "firmware:build": "pio run --project-dir firmware/tilt-controller",
+    "firmware:upload": "pio run --project-dir firmware/tilt-controller --target upload",
+    "firmware:monitor": "pio device monitor --project-dir firmware/tilt-controller"
+  }
+}

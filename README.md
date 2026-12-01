@@ -1,0 +1,68 @@
+# TideIntel
+
+Waterway intelligence for the Niger Delta: better maps, field observations and incident records that support local navigation and response.
+
+This repository starts with a **breadboard motion and tilt prototype** using an ESP32-WROOM-32 development board and MPU6050 module. Firmware and local tools are implemented; physical assembly and hardware validation are still pending. Mapping, GPS tracking, incident management and a boat simulation interface are later milestones.
+
+## Monorepo layout
+
+```text
+firmware/tilt-controller/  PlatformIO / Arduino C++ firmware
+apps/collector/           Node.js serial-input recorder and test-data generator
+packages/telemetry/       Shared versioned telemetry contract and runtime validator
+docs/                    Wiring, bring-up and protocol documentation
+scripts/                 Repository checks
+```
+
+Node applications and shared packages use npm workspaces. Firmware has its own PlatformIO toolchain in the same repository. No web framework, database server or task runner is needed for this first device-to-file milestone.
+
+## Try the data flow without hardware
+
+Install Node.js 22 or newer (24 is selected in `.nvmrc`), then run from the repo root:
+
+```sh
+npm ci
+npm test
+npm run demo
+```
+
+The demo generates 50 clearly labeled simulated samples over five seconds and saves them to `data/telemetry.jsonl`. Repeated runs append. Each record contains a host UTC `receivedAt` timestamp and a validated `sample`. Local captures are ignored by Git.
+
+To choose another capture file:
+
+```sh
+node apps/collector/src/simulate.js | node apps/collector/src/index.js --output data/demo.jsonl
+```
+
+The simulator emits synthetic test readings; its zero gyroscope values are placeholders rather than a physical dynamics model.
+
+## Build the breadboard prototype
+
+Follow [the wiring and bring-up guide](docs/prototype.md), including installing PlatformIO Core or the PlatformIO VS Code extension. With `pio` available on your shell PATH:
+
+```sh
+npm run firmware:build
+npm run firmware:upload
+npm run firmware:monitor
+```
+
+The default build targets an ESP32-WROOM-32 development board (`esp32dev`) with SDA on GPIO21 and SCL on GPIO22. The firmware probes I²C addresses `0x68` and `0x69`, retries when the sensor is absent, and sends measurements at 115200 baud / 10 Hz.
+
+See [the telemetry contract](docs/telemetry.md) for units and field meanings. The MPU6050 supplies motion data; adding GPS and trustworthy geographic coordinates is a separate milestone. Current tilt estimates assume gravity dominates acceleration and are intended for a slowly moved tabletop controller.
+
+## Checks
+
+```sh
+npm test                 # telemetry validation and recorder integration
+npm run test:firmware    # tilt math with a local C++ compiler
+npm run firmware:build   # actual ESP32 cross-compilation with PlatformIO
+```
+
+CI runs all three. A successful build does not replace testing on the assembled board.
+
+## Next milestones
+
+1. Assemble and validate the controller: sensor detection, level readings, axes, disconnect recovery and saved hardware samples.
+2. Drive an interactive boat simulation from these controls; add connection-loss handling before consuming live controls.
+3. Add GPS route collection, local buffering and field validation before claiming waterway mapping accuracy.
+4. Introduce incident reporting and map views around verified field observations.
