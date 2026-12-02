@@ -12,6 +12,9 @@
     "simulate": "node apps/collector/src/simulate.js",
     "collect": "node apps/collector/src/index.js",
     "demo": "node apps/collector/src/simulate.js | node apps/collector/src/index.js",
+    "firmware:export": "node scripts/export-arduino-sketch.mjs",
+    "firmware:export:check": "node scripts/export-arduino-sketch.mjs --check",
+    "firmware:sketch:build": "pio run --project-dir firmware/arduino",
     "firmware:build": "pio run --project-dir firmware/tilt-controller",
     "firmware:upload": "pio run --project-dir firmware/tilt-controller --target upload",
     "firmware:monitor": "pio device monitor --project-dir firmware/tilt-controller"

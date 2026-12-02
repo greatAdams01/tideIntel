@@ -38,6 +38,8 @@ The simulator emits synthetic test readings; its zero gyroscope values are place
 
 ## Build the breadboard prototype
 
+For a browser simulator or Arduino IDE, use the standalone [sketch.ino](firmware/arduino/sketch/sketch.ino) and its [setup instructions](firmware/arduino/README.md). The existing PlatformIO workflow below remains available.
+
 Follow [the wiring and bring-up guide](docs/prototype.md), including installing PlatformIO Core or the PlatformIO VS Code extension. With `pio` available on your shell PATH:
 
 ```sh

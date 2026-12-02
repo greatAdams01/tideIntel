@@ -1,5 +1,9 @@
 # Breadboard prototype: first bring-up
 
+For the photographed 30-pin board with **both modules mounted on the breadboard**, use the [exact board placement and five jumper connections](breadboard-placement.md).
+
+Development-board header layouts vary; follow your actual board's printed pin labels and the table below. The placement guide defines specific row and column coordinates for this board.
+
 ## Hardware and wiring
 
 Target: **ESP32-WROOM-32 on a USB development board**, an MPU6050 I²C breakout (often labeled GY-521), breadboard, jumper wires and a USB **data** cable. A bare WROOM module needs additional power/programming circuitry; these instructions assume a development board.
