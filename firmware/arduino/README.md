@@ -16,13 +16,13 @@ Open **`sketch/sketch.ino`**. This single file includes the tilt calculations an
    | GPIO22 | SCL |
    | GND | AD0 |
 
-4. Make these Arduino libraries available through the simulator's supported dependency mechanism: **Adafruit MPU6050**, **Adafruit Unified Sensor**, and **Adafruit BusIO**. The pinned repo build uses Adafruit MPU6050 2.2.6. If dependencies are offered automatically, accept the required dependencies.
+4. No external sensor libraries are needed: the sketch includes the MPU6050/MPU6500 driver and uses the ESP32 core's Wire library.
 5. Keep `#define TIDE_SIMULATION 1`, run the simulation and open serial output at **115200 baud**.
 6. Change the simulated MPU6050 acceleration/rotation inputs using whatever controls the simulator provides. The sketch reads the simulated peripheral; setting `TIDE_SIMULATION` only labels the resulting telemetry and does not generate fake measurements or enable sensor emulation.
 
 Expected output: a `device.status` message, followed by `imu.sample` JSON records at approximately 10 Hz. All samples have `source: "simulation"`. A stationary sensor with Z acceleration near +9.80665 m/s² should produce near-zero roll, pitch and controls. Changing gyro inputs alone does not change the current accelerometer-based tilt estimate.
 
-The public `app.tinkered.ai` page does not expose a usable supported-board or library reference. This sketch is targeted at Arduino-compatible ESP32 + MPU6050 simulation; compatibility with that specific simulator still needs to be checked inside the user's project. If a compiler reports `Adafruit_MPU6050.h: No such file or directory`, add the library; that message does not indicate a wiring fault. A missing-sensor status instead indicates an I²C model/wiring/address problem.
+The user has run the ESP32/MPU6050 setup in Tinkered; the current local driver update still needs to be exercised there. A missing-sensor status indicates an I²C model/wiring/address problem, while an unsupported chip identity is reported separately. If a compiler asks for `Adafruit_MPU6050.h`, the editor still contains the older export: replace the entire sketch with the current file.
 
 ## Physical ESP32 using Arduino IDE
 
@@ -36,7 +36,7 @@ Arduino IDE is an alternative to the existing PlatformIO workflow, not an additi
    ```
 
 3. Install **esp32 by Espressif Systems** in Boards Manager. Select **ESP32 Dev Module**, matching our generic WROOM-32 development board, and its USB serial port.
-4. Install **Adafruit MPU6050** in Library Manager and accept the dependencies. Confirm **Adafruit Unified Sensor** and **Adafruit BusIO** are installed.
+4. No third-party sensor library installation is required. The sketch includes MPU6050 and MPU6500 profiles, including their different temperature conversions.
 5. Open `sketch/sketch.ino`. Arduino requires the primary file to match its folder name; this export already uses `sketch/sketch.ino`.
 6. Change `#define TIDE_SIMULATION 1` to **`#define TIDE_SIMULATION 0`** before uploading to real hardware.
 7. Click Verify, then Upload. Open Serial Monitor at **115200 baud**. Close other serial monitors first.

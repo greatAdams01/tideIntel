@@ -31,6 +31,7 @@ Example level sample:
 | `accelMps2` | Raw X/Y/Z acceleration in m/s², including gravity |
 | `gyroRadps` | Raw X/Y/Z angular velocity in radians/second; no bias calibration |
 | `temperatureC` | Sensor die temperature in degrees Celsius |
+| `sensorModel` | Optional model metadata; firmware emits `MPU6050` or `MPU6500` based on its supported chip ID. Synthetic fixtures may omit it. |
 | `tiltDeg` | Roll [-180, 180] and pitch [-90, 90] in degrees from filtered acceleration |
 | `controls` | Steering and throttle in [-1, 1]; suggestions for a future simulation |
 
@@ -38,4 +39,4 @@ Example level sample:
 
 These are gravity-based tilt estimates, not full orientation or heading. There is no GPS position or synchronized capture timestamp. The collector wraps each sample as `{ "receivedAt": "<host UTC ISO timestamp>", "sample": { ... } }`. Receipt time can differ from the actual measurement time. A device ID plus sequence is not globally unique across reboots; session identities and reliable delivery are future work.
 
-The collector validates required fields and numeric ranges before appending. Status messages and non-JSON boot chatter are not stored as samples. Sensor errors pause firmware measurements until reconnect; they are never encoded as zero-valued readings. Adafruit's driver and the I²C presence probe cannot establish the integrity of every individual bus transfer, so physical validation and stronger transport/error handling remain necessary for field deployment.
+The collector validates required fields and numeric ranges before appending. Status messages and non-JSON boot chatter are not stored as samples. Sensor errors pause firmware measurements until reconnect; they are never encoded as zero-valued readings. The local driver validates supported identity, configuration readback and complete register transfers. These checks cannot guarantee measurement accuracy or detect every possible bus corruption; physical validation remains necessary for field deployment.

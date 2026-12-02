@@ -35,7 +35,9 @@ npm run firmware:build
 pio device list
 ```
 
-The PlatformIO config pins the ESP32 platform and direct MPU6050 library version. PlatformIO downloads the compiler, Arduino framework and dependent sensor libraries on the first build; an internet connection is required. The sensor API and units follow [Adafruit's MPU6050 library](https://github.com/adafruit/Adafruit_MPU6050).
+The PlatformIO config pins the ESP32 platform. PlatformIO downloads the compiler and Arduino framework on the first build; an internet connection is required. The local `mpu6xxx.h` driver uses the core Wire library and supports MPU6050 (`WHO_AM_I=0x68`) and MPU6500 (`WHO_AM_I=0x70`) with model-specific configuration and temperature conversion. No external sensor library is required.
+
+The supplied physical module repeatedly reported `0x70` even though its carrier board is labeled MPU6050. That is consistent with MPU6500 identity; the earlier MPU6050-only driver rejected it. Address and identity are different: this module acknowledges I²C address `0x68` but returns identity `0x70` from register `0x75`. Firmware now reports the selected `sensorModel` instead of pretending it is an MPU6050. Physical measurement validation remains pending.
 
 ## Upload and inspect
 
@@ -62,6 +64,28 @@ Expected output after ROM boot messages:
 ```
 
 Then one `imu.sample` JSON object per line, roughly every 100 ms. A missing sensor prints a status message every two seconds; firmware does not emit substitute measurements.
+
+For a detected MPU6500 the ready message is `MPU6500 ready; reporting at 10 Hz`. Both the ready status and measurement records include `sensorModel`.
+
+### If the sensor is not detected
+
+Firmware now reports configured SDA/SCL pins, probes at `0x68` and `0x69`, and reads the chip identity before driver initialization. Earlier firmware used one generic missing-sensor message for several different failures; that message alone cannot identify a wiring fault.
+
+| Diagnostic | Meaning / next check |
+| --- | --- |
+| `probeCode: 0` | A device acknowledged that address; this alone does not identify an MPU6050. |
+| `probeCode: 2` | Address was not acknowledged. Check power, ground, SDA/SCL connections and actual breadboard rows. |
+| Other nonzero probe code | The transaction failed; check bus connections and inspect the ESP32 Wire error definition for that code. A timeout/bus error is not a valid sensor response. |
+| `whoAmI: "0x68"` | Expected identity for the MPU6050, regardless of whether its I²C address is 0x68 or 0x69. |
+| `whoAmI: "0x70"` | MPU6500 identity; selects the MPU6500 profile. A carrier's silkscreen may not match the installed chip. |
+| Other chip ID | Unsupported model; confirm the chip and communication before choosing another driver. |
+| ID read failed | Address acknowledged but register transaction failed; check for intermittent bus/power/contact problems. |
+
+For hardware checks, disconnect USB before moving wires. Verify sensor VCC reaches ESP32 3V3 and sensor GND reaches ESP32 GND, including continuity across any split power rails. Verify SDA reaches GPIO21 and SCL GPIO22 through separate, accessible breadboard holes in the appropriate rows. A multimeter can confirm continuity while unpowered and measure VCC-to-GND at the sensor when powered. Do not assume an indicator LED proves the entire sensor is powered correctly. If AD0 lacks an onboard bias, tie it to GND to select a defined address. Calibration does not fix a failure to communicate.
+
+After uploading the updated firmware, open Monitor at 115200 baud, press EN and capture the configured-pin message plus both address-probe results and any chip ID. These observations distinguish a physical-bus problem from driver/model identification without guessing from appearance.
+
+The fixed driver profile uses ±8 g, ±500 degrees/second, roughly 20 Hz filtering and a 100 Hz internal sample rate, with telemetry still emitted at 10 Hz. Configuration writes are checked by reading back each register. The MPU6500's separate accelerometer filter is configured only for that model; chip temperature uses its own formula. Sensor blocks must be read completely before a measurement is published. Reference: [InvenSense MPU6500 register map](https://www.ic-components.sk/files/5b/MPU-6500.pdf) and [MPU6500 product specification](https://file01.andesource.com/dkpdf/MPU-6500_002.pdf).
 
 ## Record hardware readings
 

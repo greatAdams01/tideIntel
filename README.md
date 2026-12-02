@@ -2,7 +2,7 @@
 
 Waterway intelligence for the Niger Delta: better maps, field observations and incident records that support local navigation and response.
 
-This repository starts with a **breadboard motion and tilt prototype** using an ESP32-WROOM-32 development board and MPU6050 module. Firmware and local tools are implemented; physical assembly and hardware validation are still pending. Mapping, GPS tracking, incident management and a boat simulation interface are later milestones.
+This repository starts with a **breadboard motion and tilt prototype** using an ESP32-WROOM-32 development board and an MPU6050/MPU6500 module. Firmware and local tools are implemented. The assembled physical module acknowledges I²C and reports MPU6500 identity `0x70` despite its MPU6050 carrier label; the driver now supports both models. Physical measurement validation remains pending. Mapping, GPS tracking, incident management and a boat simulation interface are later milestones.
 
 ## Monorepo layout
 
