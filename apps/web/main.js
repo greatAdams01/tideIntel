@@ -1,6 +1,7 @@
 import './styles.css';
 import {createCreek} from './creek.js';
 import {createSignalLayer} from './signals.js';
+import {createPageMotion} from './motion.js';
 
 const menuButton=document.querySelector('.menu-toggle');
 const menu=document.querySelector('#mobile-menu');
@@ -12,15 +13,15 @@ matchMedia('(min-width:651px)').addEventListener('change',event=>{if(event.match
 
 const canvas=document.querySelector('#particle-field');
 const stage=document.querySelector('#particle-stage');
-const control=document.querySelector('#motion-control');
 const context=canvas.getContext('2d',{alpha:true});
 let refreshField=()=>{};
-const signalLayer=createSignalLayer(stage,()=>refreshField());
+const pageMotion=createPageMotion(stage);
+const signalLayer=createSignalLayer(stage,()=>refreshField(),pageMotion);
 if(context)startField();
 
 function startField(){
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  let paused=reducedMotion.matches,visible=true,raf=0,lastTime=0,clock=0,width=0,height=0;
+  let visible=true,raf=0,lastTime=0,clock=0,width=0,height=0;
   let points=[],pointer={x:-9999,y:-9999},pointerActive=false;
   const ink=[24,29,34],clay=[189,96,68];
   let seed=48291;
@@ -91,58 +92,55 @@ function startField(){
       context.setLineDash([3,5]);context.lineDashOffset=moving?-clock*12:0;context.stroke();context.setLineDash([]);
     }
     // Current flecks follow every generation of the creek network.
-    const flow=moving?clock*.032:0;
+    const flow=moving?clock*.065:0;
     for(const [branch,channel]of creek.channels.entries()){
-    const count=channel.depth===0?38:channel.depth===1?8:2;
+    const count=channel.depth===0?58:channel.depth===1?10:2;
     for(let k=0;k<count;k++){
       const u=(k/count+flow+branch*.12)%1,step=u*(channel.centers.length-1),i=Math.floor(step),f=step-i;
       const p=channel.centers[i],q=channel.centers[Math.min(i+1,channel.centers.length-1)];
       const across=Math.sin(k*7.3)*.67*p.radius;
       const x=p.x+(q.x-p.x)*f+p.nx*across,y=p.y+(q.y-p.y)*f+p.ny*across;
-      const length=2.5+(k%4)*1.4;
-      context.strokeStyle=k%5===0?'rgba(255,253,225,.8)':'rgba(255,244,178,.38)';
-      context.lineWidth=k%5===0?1.5:.7;
+      const length=4+(k%4)*2;
+      context.strokeStyle=k%5===0?'rgba(255,253,225,.95)':'rgba(255,244,178,.5)';
+      context.lineWidth=k%5===0?1.8:.8;
       context.beginPath();context.moveTo(x,y);context.lineTo(x+p.tx*length,y+p.ty*length);context.stroke();
     }
     }
-    const settle=paused||reducedMotion.matches?1:smooth(0,2.2,clock);
+    const settle=reducedMotion.matches?1:smooth(0,2.2,clock);
     for(const p of points){
-      const drift=moving?Math.sin(clock*.28+p.phase)*.65:0;
-      const driftY=moving?Math.cos(clock*.23+p.phase*1.4)*.5:0;
+      // Coherent travelling waves make the field visibly breathe, not just jitter.
+      const scanX=(-.1+((clock*.15)%1)*1.2)*width;
+      const scan=moving?Math.exp(-Math.pow((p.bx-scanX)/(width*.1),2)):0;
+      const drift=moving?Math.sin(clock*.58+p.phase)*3.2:0;
+      const driftY=moving?Math.sin(p.bx/width*9-clock*.95+p.phase*.12)*6+Math.cos(clock*.4+p.phase)*2.3:0;
       let tx=p.bx+drift,ty=p.by+driftY;
-      if(settle<1){tx+=Math.cos(p.phase)*27*(1-settle);ty+=Math.sin(p.phase)*20*(1-settle)}
+      ty+=scan*Math.sin(p.phase+clock*2)*7;
+      if(settle<1){tx+=Math.cos(p.phase)*65*(1-settle);ty+=Math.sin(p.phase)*45*(1-settle)}
       if(pointerActive&&moving){
         const dx=p.bx-pointer.x,dy=p.by-pointer.y,d=Math.hypot(dx,dy);
-        const influence=Math.max(0,1-d/115);
-        if(d>1){tx+=(dx/d)*influence*17;ty+=(dy/d)*influence*17}
+        const influence=Math.max(0,1-d/150);
+        if(d>1){tx+=(dx/d)*influence*27;ty+=(dy/d)*influence*27}
       }
       // Spring-back continues after pointer leave, settling naturally into place.
-      if(moving){p.x+=(tx-p.x)*.075;p.y+=(ty-p.y)*.075}else{p.x=p.bx;p.y=p.by}
-      context.fillStyle=`rgba(${p.color[0]},${p.color[1]},${p.color[2]},${p.alpha})`;
+      if(moving){p.x+=(tx-p.x)*.11;p.y+=(ty-p.y)*.11}else{p.x=p.bx;p.y=p.by}
+      context.fillStyle=`rgba(${p.color[0]},${p.color[1]},${p.color[2]},${Math.min(1,p.alpha*(.88+scan*.35))})`;
       context.beginPath();context.arc(p.x,p.y,p.r,0,Math.PI*2);context.fill();
     }
   }
-  function canAnimate(){return !paused&&!reducedMotion.matches&&visible&&!document.hidden}
+  function canAnimate(){return !reducedMotion.matches&&visible&&!document.hidden}
   function tick(timestamp){
     raf=0;if(!canAnimate()){lastTime=0;return}
     clock+=lastTime?Math.min((timestamp-lastTime)/1000,.05):1/60;lastTime=timestamp;
     draw(true);raf=requestAnimationFrame(tick);
   }
-  function requestFrame(){if(canAnimate()&&!raf)raf=requestAnimationFrame(tick)}
-  function stopFrame(){if(raf)cancelAnimationFrame(raf);raf=0;lastTime=0}
-  function updateControl(){
-    stage.dataset.motion=paused||reducedMotion.matches?'paused':'running';
-    control.hidden=false;
-    if(reducedMotion.matches){control.disabled=true;control.setAttribute('aria-pressed','true');control.querySelector('.motion-label').textContent='Still view · reduced motion';control.querySelector('.motion-icon').textContent='○'}
-    else{control.disabled=false;control.setAttribute('aria-pressed',String(paused));control.querySelector('.motion-label').textContent=paused?'Resume motion':'Pause motion';control.querySelector('.motion-icon').textContent=paused?'▷':'Ⅱ'}
-  }
-  control.addEventListener('click',()=>{paused=!paused;updateControl();if(paused){stopFrame();draw(false)}else requestFrame()});
+  function requestFrame(){pageMotion.setRunning(canAnimate());if(canAnimate()&&!raf)raf=requestAnimationFrame(tick)}
+  function stopFrame(){pageMotion.setRunning(false);if(raf)cancelAnimationFrame(raf);raf=0;lastTime=0}
   stage.addEventListener('pointermove',event=>{if(event.pointerType==='touch')return;const rect=stage.getBoundingClientRect();pointer={x:event.clientX-rect.left,y:event.clientY-rect.top};pointerActive=true},{passive:true});
   stage.addEventListener('pointerleave',()=>{pointerActive=false});
-  reducedMotion.addEventListener('change',()=>{paused=reducedMotion.matches;updateControl();if(paused){stopFrame();draw(false)}else requestFrame()});
+  reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches){stopFrame();draw(false)}else requestFrame()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFrame();else requestFrame()});
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)requestFrame();else stopFrame()},{threshold:.05}).observe(stage);
   new ResizeObserver(resize).observe(stage);
   refreshField=()=>{draw(canAnimate());requestFrame()};
-  updateControl();resize();stage.classList.add('canvas-ready');
+  resize();stage.classList.add('canvas-ready');
 }
