@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-05T02:31:13.983Z",
+  "results": [
+    {
+      "name": "desktop",
+      "viewport": 1440,
+      "pageWidth": 1440,
+      "brokenImages": [],
+      "missingLinks": [],
+      "fonts": {
+        "manrope": true,
+        "mono": true
+      },
+      "errors": []
+    },
+    {
+      "name": "mobile",
+      "viewport": 390,
+      "pageWidth": 390,
+      "brokenImages": [],
+      "missingLinks": [],
+      "fonts": {
+        "manrope": true,
+        "mono": true
+      },
+      "errors": []
+    }
+  ]
+}

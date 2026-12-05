@@ -1,0 +1,53 @@
+{
+  "method": "WCAG 2.x relative luminance / sRGB",
+  "pairs": [
+    {
+      "name": "ink-on-paper",
+      "foreground": "#181D22",
+      "background": "#F2EBDD",
+      "ratio": 14.303,
+      "normalTextAA": true,
+      "largeTextAA": true
+    },
+    {
+      "name": "ink-on-yellow",
+      "foreground": "#181D22",
+      "background": "#FFC907",
+      "ratio": 10.996,
+      "normalTextAA": true,
+      "largeTextAA": true
+    },
+    {
+      "name": "paper-on-ink",
+      "foreground": "#F2EBDD",
+      "background": "#181D22",
+      "ratio": 14.303,
+      "normalTextAA": true,
+      "largeTextAA": true
+    },
+    {
+      "name": "rust-on-paper",
+      "foreground": "#96432B",
+      "background": "#F2EBDD",
+      "ratio": 5.648,
+      "normalTextAA": true,
+      "largeTextAA": true
+    },
+    {
+      "name": "clay-on-paper",
+      "foreground": "#BD6044",
+      "background": "#F2EBDD",
+      "ratio": 3.598,
+      "normalTextAA": false,
+      "largeTextAA": true
+    },
+    {
+      "name": "muted-on-paper",
+      "foreground": "#555B5C",
+      "background": "#F2EBDD",
+      "ratio": 5.829,
+      "normalTextAA": true,
+      "largeTextAA": true
+    }
+  ]
+}

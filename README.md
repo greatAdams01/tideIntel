@@ -8,6 +8,8 @@ This repository starts with a **breadboard motion and tilt prototype** using an 
 
 ## Monorepo layout
 
+The [brand identity kit](brand/README.md) contains Tideintel's Field Intelligence wordmark, colour and typography standards, graphic assets, and application templates. Open the [local brand reference](brand/index.html) to browse the assets.
+
 ```text
 firmware/tilt-controller/  PlatformIO / Arduino C++ firmware
 apps/collector/           Node.js serial-input recorder and test-data generator

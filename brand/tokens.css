@@ -1,0 +1,20 @@
+/* Tideintel 1.0 / sRGB / normal product text still needs contextual contrast checks. */
+@font-face {font-family:Manrope;src:url('./fonts/Manrope-Variable.ttf') format('truetype');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face {font-family:'Roboto Mono';src:url('./fonts/RobotoMono-Variable.ttf') format('truetype');font-weight:100 700;font-style:normal;font-display:swap}
+:root {
+  --ti-ink:#181D22; --ti-paper:#F2EBDD; --ti-yellow:#FFC907;
+  --ti-clay:#BD6044; --ti-rust:#96432B; --ti-muted:#555B5C;
+  --ti-line:#C8C0B2; --ti-white:#FFFFFF;
+  --ti-text:var(--ti-ink); --ti-text-secondary:var(--ti-muted);
+  --ti-background:var(--ti-paper); --ti-surface:var(--ti-white);
+  --ti-action-background:var(--ti-ink); --ti-action-text:var(--ti-paper);
+  --ti-selected-background:var(--ti-yellow); --ti-selected-text:var(--ti-ink);
+  --ti-attention-text:var(--ti-rust); --ti-border-control:var(--ti-muted);
+  --ti-border-decorative:var(--ti-line); --ti-focus:var(--ti-ink);
+  --ti-font-sans:Manrope,Arial,sans-serif;
+  --ti-font-mono:'Roboto Mono',ui-monospace,monospace;
+  --ti-space-1:4px; --ti-space-2:8px; --ti-space-3:12px;
+  --ti-space-4:16px; --ti-space-6:24px; --ti-space-8:32px;
+  --ti-space-12:48px; --ti-space-16:64px;
+  --ti-radius-card:12px; --ti-line-height:1.5;
+}
