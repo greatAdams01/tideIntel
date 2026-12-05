@@ -13,12 +13,23 @@ The [brand identity kit](brand/README.md) contains Tideintel's Field Intelligenc
 ```text
 firmware/tilt-controller/  PlatformIO / Arduino C++ firmware
 apps/collector/           Node.js serial-input recorder and test-data generator
+apps/web/                 Tideintel website and animated waterway study
 packages/telemetry/       Shared versioned telemetry contract and runtime validator
 docs/                    Wiring, bring-up and protocol documentation
 scripts/                 Repository checks
 ```
 
-Node applications and shared packages use npm workspaces. Firmware has its own PlatformIO toolchain in the same repository. No web framework, database server or task runner is needed for this first device-to-file milestone.
+Node applications and shared packages use npm workspaces. Firmware has its own PlatformIO toolchain in the same repository. The public-facing website uses static HTML, CSS, and JavaScript; no web framework or database server is required.
+
+## Website
+
+```sh
+npm run dev:web           # local website at http://127.0.0.1:4173
+npm run check:web         # local resources, anchors and JavaScript syntax
+npm run build:web         # deployable static output in apps/web/dist
+```
+
+The website explains Tideintel's purpose, current development, and planned field workflows. Its animated waterway is illustrative, not a geographic map or live navigation service. See the [website documentation](apps/web/README.md) for hosting and accessibility details.
 
 ## Try the data flow without hardware
 
