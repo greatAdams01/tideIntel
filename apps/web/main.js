@@ -1,5 +1,6 @@
 import './styles.css';
 import {createCreek} from './creek.js';
+import {createSignalLayer} from './signals.js';
 
 const menuButton=document.querySelector('.menu-toggle');
 const menu=document.querySelector('#mobile-menu');
@@ -13,6 +14,8 @@ const canvas=document.querySelector('#particle-field');
 const stage=document.querySelector('#particle-stage');
 const control=document.querySelector('#motion-control');
 const context=canvas.getContext('2d',{alpha:true});
+let refreshField=()=>{};
+const signalLayer=createSignalLayer(stage,()=>refreshField());
 if(context)startField();
 
 function startField(){
@@ -58,6 +61,7 @@ function startField(){
     }
     // Fixed depth order avoids distracting flicker or frame-dependent randomness.
     points.sort((a,b)=>a.by-b.by);
+    signalLayer.position(creek,width,height);
   }
   function resize(){
     const bounds=stage.getBoundingClientRect();width=bounds.width;height=bounds.height;
@@ -78,6 +82,14 @@ function startField(){
     water.addColorStop(0,'#F4BD00');water.addColorStop(.46,'#FFC907');water.addColorStop(1,'#EAB100');
     for(const channel of [...creek.channels].reverse())polygon(channel.water,water);
     context.lineCap='round';
+    const selected=signalLayer.selection;
+    if(selected){
+      const line=creek.channels[selected.channelIndex].centers;
+      context.beginPath();
+      line.slice(0,Math.round(selected.progress*(line.length-1))+1).forEach((p,i)=>i?context.lineTo(p.x,p.y):context.moveTo(p.x,p.y));
+      context.strokeStyle='rgba(24,29,34,.58)';context.lineWidth=1.4;
+      context.setLineDash([3,5]);context.lineDashOffset=moving?-clock*12:0;context.stroke();context.setLineDash([]);
+    }
     // Current flecks follow every generation of the creek network.
     const flow=moving?clock*.032:0;
     for(const [branch,channel]of creek.channels.entries()){
@@ -95,8 +107,8 @@ function startField(){
     }
     const settle=paused||reducedMotion.matches?1:smooth(0,2.2,clock);
     for(const p of points){
-      const drift=moving?Math.sin(clock*.36+p.phase)*1.55:0;
-      const driftY=moving?Math.cos(clock*.29+p.phase*1.4)*1.15:0;
+      const drift=moving?Math.sin(clock*.28+p.phase)*.65:0;
+      const driftY=moving?Math.cos(clock*.23+p.phase*1.4)*.5:0;
       let tx=p.bx+drift,ty=p.by+driftY;
       if(settle<1){tx+=Math.cos(p.phase)*27*(1-settle);ty+=Math.sin(p.phase)*20*(1-settle)}
       if(pointerActive&&moving){
@@ -119,6 +131,7 @@ function startField(){
   function requestFrame(){if(canAnimate()&&!raf)raf=requestAnimationFrame(tick)}
   function stopFrame(){if(raf)cancelAnimationFrame(raf);raf=0;lastTime=0}
   function updateControl(){
+    stage.dataset.motion=paused||reducedMotion.matches?'paused':'running';
     control.hidden=false;
     if(reducedMotion.matches){control.disabled=true;control.setAttribute('aria-pressed','true');control.querySelector('.motion-label').textContent='Still view · reduced motion';control.querySelector('.motion-icon').textContent='○'}
     else{control.disabled=false;control.setAttribute('aria-pressed',String(paused));control.querySelector('.motion-label').textContent=paused?'Resume motion':'Pause motion';control.querySelector('.motion-icon').textContent=paused?'▷':'Ⅱ'}
@@ -130,5 +143,6 @@ function startField(){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFrame();else requestFrame()});
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)requestFrame();else stopFrame()},{threshold:.05}).observe(stage);
   new ResizeObserver(resize).observe(stage);
+  refreshField=()=>{draw(canAnimate());requestFrame()};
   updateControl();resize();stage.classList.add('canvas-ready');
 }
