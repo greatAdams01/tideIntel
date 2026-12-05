@@ -8,23 +8,20 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tideintel — Every waterway has more to tell">
   <meta property="og:description" content="Waterway intelligence, grounded in local observations. Niger Delta first. Waterways beyond.">
-  <meta property="og:url" content="https://tideintel-waterway-intelligence.briny-fawn-9196.chatgpt.site/">
-  <meta property="og:image" content="https://tideintel-waterway-intelligence.briny-fawn-9196.chatgpt.site/assets/social-preview.png">
+  <meta property="og:image" content="/assets/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="canonical" href="https://tideintel-waterway-intelligence.briny-fawn-9196.chatgpt.site/">
   <meta name="twitter:card" content="summary_large_image">
   <title>Tideintel — Every waterway has more to tell</title>
-  <link rel="icon" type="image/svg+xml" href="assets/claw.svg">
-  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/claw.svg">
+  <link rel="preload" href="/assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <script type="module" src="/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand-mark" href="#" aria-label="Tideintel home"><img src="assets/claw.svg" alt="" width="36" height="40"></a>
+      <a class="brand-mark" href="#" aria-label="Tideintel home"><img src="/assets/claw.svg" alt="" width="36" height="40"></a>
       <div class="desktop-links"><a href="#vision">The vision</a><a href="#approach">Our work</a><a href="#progress">Progress</a><a href="#starting-point">Our starting point</a></div>
       <a class="button nav-cta" href="#approach">Explore our work</a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
@@ -42,11 +39,7 @@
         <a class="button" href="#vision">Discover the vision</a>
       </div>
       <div class="particle-stage" id="particle-stage">
-        <svg class="particle-fallback" viewBox="0 0 1200 480" role="img" aria-label="An abstract branching creek study in ink and yellow">
-          <defs><pattern id="sand" width="21" height="23" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.1" fill="#BD6044"/><circle cx="14" cy="18" r=".8" fill="#181D22"/><circle cx="19" cy="8" r=".65" fill="#BD6044"/></pattern><mask id="creek-mask"><rect width="1200" height="480" fill="white"/><path d="M-40 360C180 430 220 80 450 230S720 360 900 170 1100 120 1260 70M450 230C440 90 630 130 640 0M900 170C930 300 1100 260 1160 420" fill="none" stroke="black" stroke-width="25"/></mask></defs>
-          <ellipse cx="600" cy="240" rx="580" ry="200" fill="url(#sand)" mask="url(#creek-mask)"/>
-          <path d="M-40 360C180 430 220 80 450 230S720 360 900 170 1100 120 1260 70M450 230C440 90 630 130 640 0M900 170C930 300 1100 260 1160 420" fill="none" stroke="#FFC907" stroke-width="3"/>
-        </svg>
+        <img class="particle-fallback" src="/assets/creek-study.svg" alt="An illustrative creek network spreading into fine root-like branches">
         <canvas id="particle-field" aria-hidden="true"></canvas>
         <div class="field-caption container"><span class="micro"><span class="channel-key" aria-hidden="true"></span>Waterway study · illustrative geometry</span><button class="motion-control" id="motion-control" type="button" aria-pressed="false" hidden><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Pause motion</span></button></div>
       </div>
@@ -54,6 +47,7 @@
     </section>
 
     <section class="vision" id="vision" aria-labelledby="vision-title">
+      <img class="shell-accent shell-accent-dark" src="/assets/crab-carapace.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="container vision-layout">
         <div><p class="eyebrow">Our direction</p><h2 id="vision-title">Small observations.<br>A wider understanding.</h2></div>
         <div class="vision-list"><p>Read the waterways</p><p>Notice what changes</p><p>Connect local knowledge</p></div>
@@ -62,7 +56,7 @@
     </section>
 
     <section class="approach container" id="approach" aria-labelledby="approach-title">
-      <div class="section-heading"><p class="eyebrow">What we’re building</p><h2 id="approach-title">A picture built piece by piece.</h2><p>A route tells part of the story. A local observation adds context. An incident record preserves what happened. Tideintel brings these ideas together around the waterway.</p></div>
+      <div class="section-heading approach-heading"><div><p class="eyebrow">What we’re building</p><h2 id="approach-title">A picture built piece by piece.</h2><p>A route tells part of the story. A local observation adds context. An incident record preserves what happened. Tideintel brings these ideas together around the waterway.</p></div><div class="shell-specimen" aria-hidden="true"><img src="/assets/crab-carapace.webp" alt="" loading="lazy"><span class="specimen-bracket top"></span><span class="specimen-bracket bottom"></span></div></div>
       <div class="approach-grid">
         <article class="approach-card">
           <div class="card-art" aria-hidden="true"><svg viewBox="0 0 360 230"><defs><pattern id="map-speckle" width="13" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="#BD6044"/><circle cx="10" cy="12" r=".65" fill="#181D22"/></pattern><mask id="map-cut"><rect width="360" height="230" fill="white"/><path d="M20 200C140 190 90 30 195 100S270 160 360 30M195 100C180 50 240 45 245 0" stroke="black" stroke-width="17" fill="none"/></mask></defs><ellipse cx="180" cy="120" rx="155" ry="98" fill="url(#map-speckle)" mask="url(#map-cut)"/><path d="M20 200C140 190 90 30 195 100S270 160 360 30M195 100C180 50 240 45 245 0" stroke="#FFC907" stroke-width="3" fill="none"/></svg></div>
@@ -80,7 +74,7 @@
     </section>
 
     <section class="why-section" aria-labelledby="why-title"><div class="container why-layout">
-      <div><p class="eyebrow">Why this matters</p><h2 id="why-title">A waterway is more<br>than a line on a map.</h2></div>
+      <div><p class="eyebrow">Why this matters</p><h2 id="why-title">A waterway is more<br>than a line on a map.</h2><div class="shell-study" aria-hidden="true"><img src="/assets/crab-carapace.webp" alt="" loading="lazy"></div></div>
       <div class="why-copy"><p>It’s a route to a landing point, a connection between communities, and a place people know through experience.</p><p>That knowledge can be difficult to share or connect to a specific place. We’re exploring how careful field collection and clear records can make it more useful for navigation and response.</p><p class="why-emphasis">Local knowledge belongs in the picture.</p></div>
     </div></section>
 
@@ -110,6 +104,6 @@
     </div></section>
   </main>
 
-  <footer class="site-footer container"><div class="footer-top"><h2>Every observation counts.</h2><a href="#" aria-label="Back to the top"><img src="assets/claw.svg" width="34" height="38" alt=""></a></div><div class="footer-bottom"><span>Tideintel</span><p class="micro">Waterway intelligence</p><a href="#approach">Our work</a><a href="#progress">Development</a><a href="#principles">Our principles</a></div></footer>
+  <footer class="site-footer container"><img class="footer-shell" src="/assets/crab-carapace.webp" alt="" aria-hidden="true" loading="lazy"><div class="footer-top"><h2>Every observation counts.</h2><a href="#" aria-label="Back to the top"><img src="/assets/claw.svg" width="34" height="38" alt=""></a></div><div class="footer-bottom"><span>Tideintel</span><p class="micro">Waterway intelligence</p><a href="#approach">Our work</a><a href="#progress">Development</a><a href="#principles">Our principles</a></div></footer>
 </body>
 </html>

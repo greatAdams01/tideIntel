@@ -1,3 +1,6 @@
+import './styles.css';
+import {createCreek} from './creek.js';
+
 const menuButton=document.querySelector('.menu-toggle');
 const menu=document.querySelector('#mobile-menu');
 function closeMenu(){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation')}
@@ -16,74 +19,45 @@ function startField(){
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=reducedMotion.matches,visible=true,raf=0,lastTime=0,clock=0,width=0,height=0;
   let points=[],pointer={x:-9999,y:-9999},pointerActive=false;
-  const ink=[24,29,34],clay=[189,96,68],yellow=[236,177,0];
+  const ink=[24,29,34],clay=[189,96,68];
   let seed=48291;
   function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
   function smooth(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
-  function mainCreek(x){return .17*Math.sin(x*4.7)+.075*Math.sin(x*9.2)-.045}
-  const lines=[];
-  // Branches join an abstract creek. These are illustrative curves, never geography.
-  for(let branch=0;branch<6;branch++){
-    const curve=[];
-    for(let i=0;i<=100;i++){
-      const t=i/100;
-      if(branch===0){const x=-1.2+t*2.4;curve.push([x,mainCreek(x)])}
-      else{
-        const join=[-.63,-.22,.13,.53,.82][branch-1];
-        const dir=branch%2?1:-1;
-        const x=join+(t*.34)*Math.sin(branch*2.3)+Math.sin(t*4.4)*.045;
-        const z=mainCreek(join)+dir*t*.74;
-        curve.push([x,z]);
-      }
-    }
-    lines.push(curve);
+  let creek;
+  function distanceFromWater(x,y){
+    return creek.distanceFromWater(x,y);
   }
-  function distance(x,z){let best=9;for(const line of lines){for(let i=0;i<line.length;i+=2){const dx=x-line[i][0],dz=z-line[i][1];const d=dx*dx+dz*dz;if(d<best)best=d}}return Math.sqrt(best)}
   function project(x,z,relief=0){
-    const spread=width<650?width*.66:width*.44;
+    const spread=width<650?width*.48:width*.44;
     return {x:width*.5+x*spread*(1+z*.09),y:height*.49+z*height*.45-relief*height*.13};
   }
-  function projectedChannel(line){
-    return line.map(([x,z])=>project(x,z,Math.sin(x*8+z*3)*.35+Math.cos(z*10-x*2)*.2));
-  }
-  let channels=[];
   function point(x,z,color,alpha,r,phase){
     const hill=Math.sin(x*8+z*3)*.35+Math.cos(z*10-x*2)*.2;
     const p=project(x,z,hill);
     points.push({bx:p.x,by:p.y,x:p.x,y:p.y,phase,color,alpha,r,dx:0,dy:0});
   }
   function build(){
-    seed=48291;points=[];
+    seed=48291;points=[];creek=createCreek(project,height);
     const total=width<650?10500:26000;
     for(let i=0;i<total;i++){
       const x=(random()*2-1)*1.2,z=(random()*2-1)*.91;
       const ridge=.085*Math.sin(x*8)+.06*Math.cos(x*16);
       const edge=1-(x*x/1.43+z*z/(.58+ridge));
       if(edge<-.18||random()>smooth(-.18,.15,edge))continue;
-      const d=distance(x,z);
-      if(d<.038)continue;
+      const hill=Math.sin(x*8+z*3)*.35+Math.cos(z*10-x*2)*.2;
+      const projected=project(x,z,hill);
+      const d=distanceFromWater(projected.x,projected.y);
+      if(d<2)continue;
       const mottling=Math.sin(x*19+Math.sin(z*8)*2)+Math.cos(z*22+x*7)+Math.sin(x*32-z*11)*.5;
-      const bank=d<.06;
+      const bank=d<18;
       const density=bank?.95:.52+smooth(-.3,1.7,mottling)*.45;
       if(random()>density)continue;
       const color=bank?ink:(mottling>.1?clay:ink);
       const opacity=(bank?.66:.32+random()*.49)*smooth(-.18,.1,edge);
       point(x,z,color,opacity,.45+random()*.95,random()*Math.PI*2);
     }
-    // Sand-like yellow grains trace the channels instead of a solid painted line.
-    for(const [index,line]of lines.entries()){
-      const total=index===0?1350:340;
-      for(let j=0;j<total;j++){
-        const position=random()*(line.length-1),a=Math.floor(position),t=position-a;
-        const x=line[a][0]*(1-t)+line[a+1][0]*t+(random()-.5)*.025;
-        const z=line[a][1]*(1-t)+line[a+1][1]*t+(random()-.5)*.017;
-        if(x*x/1.6+z*z/.86>1.14)continue;
-        point(x,z,yellow,.35+random()*.55,.45+random()*.7,random()*Math.PI*2);
-      }
-    }
     // Fixed depth order avoids distracting flicker or frame-dependent randomness.
     points.sort((a,b)=>a.by-b.by);
-    channels=lines.map(projectedChannel);
   }
   function resize(){
     const bounds=stage.getBoundingClientRect();width=bounds.width;height=bounds.height;
@@ -94,26 +68,30 @@ function startField(){
   }
   function draw(moving){
     context.clearRect(0,0,width,height);
-    // A continuous channel stays legible beneath the sand, including still mode.
-    // Outer paper banks separate the waterway from the surrounding particle field.
-    context.lineCap='round';context.lineJoin='round';
-    for(const [index,line]of channels.entries()){
-      const channelWidth=index===0?(width<650?7:11):(width<650?2.8:4.6);
-      context.beginPath();
-      line.forEach((p,i)=>i?context.lineTo(p.x,p.y):context.moveTo(p.x,p.y));
-      context.strokeStyle='rgba(242,235,221,.97)';context.lineWidth=channelWidth+7;context.stroke();
-      context.strokeStyle=index===0?'#E8AE00':'#EFC23C';context.lineWidth=channelWidth;context.stroke();
-      context.strokeStyle='#FFC907';context.lineWidth=channelWidth*.55;context.stroke();
-      // Small light grains travel downstream without moving the channel itself.
-      if(moving){
-        for(let k=0;k<(index===0?9:3);k++){
-          const u=(clock*.055+k/(index===0?9:3)+index*.13)%1;
-          const step=u*(line.length-1),a=Math.floor(step),f=step-a;
-          const p=line[a],q=line[Math.min(a+1,line.length-1)];
-          context.fillStyle='rgba(255,249,216,.95)';context.beginPath();
-          context.arc(p.x+(q.x-p.x)*f,p.y+(q.y-p.y)*f,index===0?1.6:1,0,Math.PI*2);context.fill();
-        }
-      }
+    // Paint banks first, then connected root-like channels so joins stay open.
+    function polygon(shape,fill){
+      context.beginPath();shape.forEach((p,i)=>i?context.lineTo(p.x,p.y):context.moveTo(p.x,p.y));
+      context.closePath();context.fillStyle=fill;context.fill();
+    }
+    for(const channel of creek.channels)polygon(channel.banks,'#E5D6B8');
+    const water=context.createLinearGradient(0,height*.2,width,height*.8);
+    water.addColorStop(0,'#F4BD00');water.addColorStop(.46,'#FFC907');water.addColorStop(1,'#EAB100');
+    for(const channel of [...creek.channels].reverse())polygon(channel.water,water);
+    context.lineCap='round';
+    // Current flecks follow every generation of the creek network.
+    const flow=moving?clock*.032:0;
+    for(const [branch,channel]of creek.channels.entries()){
+    const count=channel.depth===0?38:channel.depth===1?8:2;
+    for(let k=0;k<count;k++){
+      const u=(k/count+flow+branch*.12)%1,step=u*(channel.centers.length-1),i=Math.floor(step),f=step-i;
+      const p=channel.centers[i],q=channel.centers[Math.min(i+1,channel.centers.length-1)];
+      const across=Math.sin(k*7.3)*.67*p.radius;
+      const x=p.x+(q.x-p.x)*f+p.nx*across,y=p.y+(q.y-p.y)*f+p.ny*across;
+      const length=2.5+(k%4)*1.4;
+      context.strokeStyle=k%5===0?'rgba(255,253,225,.8)':'rgba(255,244,178,.38)';
+      context.lineWidth=k%5===0?1.5:.7;
+      context.beginPath();context.moveTo(x,y);context.lineTo(x+p.tx*length,y+p.ty*length);context.stroke();
+    }
     }
     const settle=paused||reducedMotion.matches?1:smooth(0,2.2,clock);
     for(const p of points){

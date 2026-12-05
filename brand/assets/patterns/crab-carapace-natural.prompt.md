@@ -1,0 +1,7 @@
+# Crab carapace website texture
+
+Generated with the built-in image tool. Reference: `output/branding/mobile-teasers/03-small-sign.png`.
+
+Create a standalone decorative brand texture asset for Tideintel using the CRAB BACK-SHELL mottling in the reference as the authoritative visual source. Output a wide organic irregular patch on genuinely TRANSPARENT background, approximately 2:1 landscape. ONLY granular carapace pattern: dense irregular rust/terracotta #BD6044 spots and larger lobed mottled regions, a few deeper ink #181D22 speckles and restrained yellow #FFC907 grains. Preserve the reference's natural rounded irregular spot clusters and crab dorsal-carapace appearance. Give the patch an organic diagonal sweep from lower left to upper right and a gently scattered stippled edge, with full opacity in main spots so it remains clearly visible at website scale. This is a flat printed graphic abstraction of the dorsal shell's markings, NOT an illustration of a whole shell or an animal. No crab body outline, no claws, no fan shell, spiral, conch, fish scales, turtle plates, text, wordmark, border, phone UI, river, button, photograph, shadow or surrounding backdrop. Do not reproduce the screenshot. This asset will appear as deliberate macro texture in a light website section and as yellow/terracotta details on a dark panel.
+
+The source PNG is `crab-carapace-natural.png`; the alpha-preserving web export is `apps/web/public/assets/crab-carapace.webp`.

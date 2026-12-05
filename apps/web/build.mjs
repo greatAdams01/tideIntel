@@ -1,11 +1,5 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import {build} from 'vite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
-await mkdir(path.join(root,'dist'),{recursive:true});
-for(const name of ['index.html','styles.css','app.js','assets'])await cp(path.join(root,name),path.join(root,'dist',name),{recursive:true});
-const manifest=JSON.parse(await readFile(path.join(root,'.openai/hosting.json'),'utf8'));
-if(!manifest.project_id||manifest.static?.directory!=='dist')throw Error('Static hosting manifest is missing or inconsistent.');
-await writeFile(path.join(root,'dist/robots.txt'),'User-agent: *\nAllow: /\n');
-await writeFile(path.join(root,'dist/_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n');
-console.log('Built Tideintel website in dist/.');
+await build({root,configFile:path.join(root,'vite.config.js')});

@@ -29,7 +29,7 @@ npm run check:web         # local resources, anchors and JavaScript syntax
 npm run build:web         # deployable static output in apps/web/dist
 ```
 
-The website explains Tideintel's purpose, current development, and planned field workflows. Its animated waterway is illustrative, not a geographic map or live navigation service. See the [website documentation](apps/web/README.md) for hosting and accessibility details.
+The website explains Tideintel's purpose, current development, and planned field workflows. Its animated waterway is illustrative, not a geographic map or live navigation service. See the [website documentation](apps/web/README.md) for local development and accessibility details.
 
 ## Try the data flow without hardware
 
