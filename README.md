@@ -6,6 +6,30 @@ The Niger Delta is our starting point, with a broader vision to support waterway
 
 This repository starts with a **breadboard motion and tilt prototype** using an ESP32-WROOM-32 development board and an MPU6050/MPU6500 module. Firmware and local tools are implemented. The assembled physical module acknowledges I²C and reports MPU6500 identity `0x70` despite its MPU6050 carrier label; the driver now supports both models. Physical measurement validation remains pending. Mapping, GPS tracking, incident management and a boat simulation interface are later milestones.
 
+## Tidelife: game direction and first campaign
+
+**Tidelife is the world; Save the Delta is where its story begins.**
+
+Tidelife is the planned browser game connected to TideIntel. Its purpose is to build an audience and explore revenue that can help fund TideIntel while the waterway intelligence product is being developed. Revenue and audience growth are goals, not established results. This section records the product direction for future agents and builders; the game is not yet implemented.
+
+Tidelife will be heavily inspired by Lagos Life's accessibility and engagement, with its own identity, world and gameplay. Players will navigate waterways, respond to pollution and oil spills, use cleanup equipment, and negotiate with communities and simulated institutions. Their choices should visibly affect the waterway and the livelihoods around it.
+
+### Start with one lake
+
+The first playable world will centre on **a single lake**. Build a focused experience around its communities, fishing spots, pollution challenges, boat movement, equipment and negotiations. Begin publicity around this first lake during development and grow from that initial world. The lake's name, exact location and first mission remain to be decided.
+
+- **Game name:** Tidelife.
+- **First campaign:** Save the Delta, set in the Niger Delta.
+- **Initial scope:** One lake, with a small, coherent set of playable activities before expanding.
+- **Institutional gameplay:** Include a simulated NDDC role in the Delta campaign, such as project proposals, equipment support and funding negotiations. This is planned fictional gameplay, not a claim of official partnership or endorsement.
+- **Monetisation direction:** Explore paid equipment and other optional purchases, alongside sponsorship opportunities. Pricing, progression balance and payment implementation remain open design decisions.
+
+### Expand beyond the Delta
+
+Tidelife is not geographically limited to the Niger Delta. Future campaigns can introduce lakes, rivers, creeks and coastal communities elsewhere, with their own environmental challenges, cultures and relevant institutions. Keep region-specific stories and institutions within their campaigns rather than making them requirements for every waterway.
+
+Fishing, transport, trading and community development are possible future extensions of the world, not requirements for the first lake. The immediate priority is to make that first lake engaging and build publicity around it.
+
 ## Monorepo layout
 
 The [brand identity kit](brand/README.md) contains Tideintel's Field Intelligence wordmark, colour and typography standards, graphic assets, and application templates. Open the [local brand reference](brand/index.html) to browse the assets.
