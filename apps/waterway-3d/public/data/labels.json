@@ -1,0 +1,93 @@
+{
+ "towns": [
+  {
+   "name": "Warri",
+   "lat": 5.517,
+   "lon": 5.75
+  },
+  {
+   "name": "Effurun",
+   "lat": 5.556,
+   "lon": 5.783
+  },
+  {
+   "name": "Ughelli",
+   "lat": 5.5,
+   "lon": 5.975
+  }
+ ],
+ "rivers": [
+  {
+   "name": "Forcados River",
+   "lon": 5.6492,
+   "lat": 5.4188,
+   "km": 139.3
+  },
+  {
+   "name": "Warri River",
+   "lon": 5.8,
+   "lat": 5.5226,
+   "km": 112.2
+  },
+  {
+   "name": "Escravos River",
+   "lon": 5.5793,
+   "lat": 5.6018,
+   "km": 78.1
+  },
+  {
+   "name": "Okpari Creek",
+   "lon": 5.8991,
+   "lat": 5.4764,
+   "km": 57.8
+  },
+  {
+   "name": "Ramos River",
+   "lon": 5.51,
+   "lat": 5.31,
+   "km": 48.8
+  },
+  {
+   "name": "Oguname Creek",
+   "lon": 5.99,
+   "lat": 5.3708,
+   "km": 32.4
+  },
+  {
+   "name": "Obanegbe Stream",
+   "lon": 5.9707,
+   "lat": 5.4964,
+   "km": 27.4
+  },
+  {
+   "name": "Ofuo Creek",
+   "lon": 5.51,
+   "lat": 5.5355,
+   "km": 27.1
+  },
+  {
+   "name": "Ubanabebe Creek",
+   "lon": 5.6243,
+   "lat": 5.4941,
+   "km": 27.0
+  },
+  {
+   "name": "Esaba Stream",
+   "lon": 5.7551,
+   "lat": 5.408,
+   "km": 26.1
+  },
+  {
+   "name": "Omadino River",
+   "lon": 5.6919,
+   "lat": 5.6417,
+   "km": 25.1
+  },
+  {
+   "name": "Elume Creek",
+   "lon": 5.6726,
+   "lat": 5.69,
+   "km": 21.2
+  }
+ ]
+}

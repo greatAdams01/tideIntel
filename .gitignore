@@ -9,3 +9,6 @@ data/
 !.env.example
 .DS_Store
 output/
+
+# Generated model data is committed so the app runs without a pipeline run
+!apps/waterway-3d/public/data/
