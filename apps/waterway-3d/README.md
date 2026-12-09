@@ -21,6 +21,8 @@ npm run preview --workspace @tideintel/waterway-3d    # http://127.0.0.1:4176
 Everything runs in the browser: no backend, no API keys. Drag to orbit, scroll
 to zoom, right-drag to pan, and **Reset view** returns to the opening shot.
 
+To publish the app, see [DEPLOY.md](DEPLOY.md).
+
 ## Rebuilding the data
 
 The generated files in `public/data/` are committed, so the app runs on a fresh
@@ -83,6 +85,7 @@ src/style.css           panel and overlay styling
 vite.config.js          relative base path, own loopback ports
 public/data/            generated data the app fetches at runtime
 pipeline/               Python data pipeline
+DEPLOY.md               how to publish the built site
 ```
 
 ## Data and attribution
