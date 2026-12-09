@@ -38,6 +38,7 @@ The [brand identity kit](brand/README.md) contains Tideintel's Field Intelligenc
 firmware/tilt-controller/  PlatformIO / Arduino C++ firmware
 apps/collector/           Node.js serial-input recorder and test-data generator
 apps/web/                 Tideintel website and animated waterway study
+apps/waterway-3d/         Interactive 3D model of the western Niger Delta waterways
 packages/telemetry/       Shared versioned telemetry contract and runtime validator
 docs/                    Wiring, bring-up and protocol documentation
 scripts/                 Repository checks
@@ -54,6 +55,15 @@ npm run build:web         # deployable static output in apps/web/dist
 ```
 
 The website explains Tideintel's purpose, current development, and planned field workflows. Its animated waterway is illustrative, not a geographic map or live navigation service. See the [website documentation](apps/web/README.md) for local development and accessibility details.
+
+## Waterway 3D model
+
+`apps/waterway-3d` is a separate browser model of the creeks around Warri, carved from SRTM elevation and OpenStreetMap hydrography with three.js. Its channels are estimated from OSM classes, not surveyed, and it carries no bathymetry.
+
+```shell
+npm run dev --workspace @tideintel/waterway-3d     # local model at http://127.0.0.1:4175
+npm run build --workspace @tideintel/waterway-3d   # static output in apps/waterway-3d/dist
+```
 
 ## Try the data flow without hardware
 

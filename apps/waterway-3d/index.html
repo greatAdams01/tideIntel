@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Interactive 3D model of the western Niger Delta's creeks, tidal rivers and mangrove flats around Warri, built from SRTM elevation and OpenStreetMap hydrography." />
+<title>Western Niger Delta — 3D Waterways</title>
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<div id="title" class="panel">
+  <div class="kicker">Niger Delta · Western Rivers</div>
+  <h1>Warri &amp; the Escravos waterways</h1>
+  <p><b>5.30–5.70° N, 5.50–6.00° E</b> — 55 × 45 km of creek, mangrove and tidal river. Relief from SRTM 30 m, channels traced from OpenStreetMap.</p>
+  <p class="src">Hydrography © OpenStreetMap contributors (ODbL) · Elevation: SRTM 30 m via OpenTopoData</p>
+</div>
+
+<div id="hint">
+  <kbd>drag</kbd> orbit &nbsp; <kbd>scroll</kbd> zoom &nbsp; <kbd>right-drag</kbd> pan
+</div>
+
+<div id="legend" class="panel">
+  <div class="row"><span class="sw" style="background:var(--water)"></span> River &amp; creek water</div>
+  <div class="row"><span class="sw" style="background:var(--mangrove)"></span> Mangrove swamp</div>
+  <div class="row"><span class="sw" style="background:var(--wetland)"></span> Freshwater wetland</div>
+  <div class="row"><span class="sw" style="background:var(--lowland)"></span> Lowland forest</div>
+  <div class="row"><span class="sw" style="background:var(--upland)"></span> Upland / dry ground</div>
+</div>
+
+<div id="scale" class="panel">
+  <div class="bar" id="scaleBar" style="width:80px"></div>
+  <span id="scaleLabel">10 km</span>
+</div>
+
+<button id="reset" type="button">Reset view</button>
+
+<div id="loading"><span>Building the delta…</span></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
